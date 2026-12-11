@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tata Surya 3D — Animasi Interaktif</title>
+  <meta name="description" content="Animasi tata surya 3D interaktif dengan three.js: putar kamera, klik planet untuk melihat infonya." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading">Memuat tata surya…</div>
+
+  <header class="title">
+    <h1>Tata Surya 3D</h1>
+    <p>Seret untuk memutar · scroll untuk zoom · klik planet</p>
+  </header>
+
+  <aside id="info" class="panel hidden" aria-live="polite">
+    <button id="info-close" class="close" aria-label="Tutup">×</button>
+    <h2 id="info-name"></h2>
+    <p id="info-desc"></p>
+    <dl id="info-facts"></dl>
+  </aside>
+
+  <nav class="controls panel">
+    <button id="btn-pause" title="Jeda / lanjut">⏸ Jeda</button>
+    <label>Kecepatan
+      <input id="speed" type="range" min="0" max="5" step="0.1" value="1" />
+      <span id="speed-val">1.0×</span>
+    </label>
+    <label class="check"><input id="toggle-orbits" type="checkbox" checked /> Orbit</label>
+    <label class="check"><input id="toggle-labels" type="checkbox" checked /> Nama</label>
+    <button id="btn-reset" title="Kembalikan kamera">⟲ Kamera</button>
+  </nav>
+
+  <div id="labels"></div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
