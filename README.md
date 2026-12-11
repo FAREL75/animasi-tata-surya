@@ -4,6 +4,16 @@ Animasi tata surya 3D interaktif di browser, dibuat dengan [three.js](https://th
 
 **▶ Demo:** https://farel75.github.io/animasi-tata-surya/
 
+![Tampilan utama tata surya 3D](assets/screenshots/01-tampilan-utama.jpg)
+
+## Galeri
+| | |
+|---|---|
+| ![Saturnus dan cincinnya](assets/screenshots/02-saturnus.jpg) | ![Jupiter dengan Bintik Merah Besar](assets/screenshots/03-jupiter.jpg) |
+| **Saturnus** dan cincinnya | **Jupiter** dan sabuk asteroid |
+| ![Bumi dan Bulan](assets/screenshots/04-bumi-bulan.jpg) | ![Pluto dan Charon](assets/screenshots/05-pluto-charon.jpg) |
+| **Bumi** dan Bulan | **Pluto** dan Charon |
+
 ## Fitur
 - Matahari bercahaya, 8 planet dengan tekstur prosedural (digambar dengan kode, tanpa file gambar)
 - Revolusi & rotasi planet, kemiringan sumbu, Bulan mengelilingi Bumi
