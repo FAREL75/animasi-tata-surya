@@ -56,6 +56,13 @@ const PLANETS = [
     desc: "Planet terjauh, raksasa es biru dengan angin tercepat di tata surya (lebih dari 2.000 km/jam).",
     facts: { Diameter: "49.244 km", "Jarak ke Matahari": "4,5 miliar km", Revolusi: "164,8 tahun", Satelit: "16" },
   },
+  {
+    name: "Pluto", radius: 0.35, distance: 82, period: 90560, rotation: -6.39, tilt: 122.5, inclination: 17.2,
+    texture: { type: "rocky", base: "#c9b49a", spots: ["#8a6f55", "#efe3d2", "#a5876a"], heart: true },
+    desc: "Planet kerdil di Sabuk Kuiper. Sejak 2006 tidak lagi disebut planet. Orbitnya miring ±17° dan lonjong, punya dataran es berbentuk hati (Tombaugh Regio).",
+    facts: { Status: "Planet kerdil", Diameter: "2.377 km", "Jarak ke Matahari": "5,9 miliar km", Revolusi: "248 tahun", Satelit: "5 (terbesar: Charon)" },
+    moon: { radius: 0.18, distance: 0.9, period: 6.4 },
+  },
 ];
 
 const SUN_INFO = {
@@ -89,7 +96,7 @@ function toTexture(canvas) {
   return t;
 }
 
-function rockyTexture({ base, spots }, seed) {
+function rockyTexture({ base, spots, heart }, seed) {
   const [c, g] = makeCanvas();
   const r = rand(seed);
   g.fillStyle = base;
@@ -100,6 +107,17 @@ function rockyTexture({ base, spots }, seed) {
     g.fillStyle = spots[Math.floor(r() * spots.length)];
     g.beginPath();
     g.ellipse(x, y, rad * 1.4, rad, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  if (heart) {
+    // Tombaugh Regio: dataran es berbentuk hati (khusus Pluto)
+    const cx = 560, cy = 270, s = 70;
+    g.globalAlpha = 0.85;
+    g.fillStyle = "#f6efe4";
+    g.beginPath();
+    g.moveTo(cx, cy + s);
+    g.bezierCurveTo(cx - s * 1.6, cy, cx - s * 0.9, cy - s * 1.1, cx, cy - s * 0.35);
+    g.bezierCurveTo(cx + s * 0.9, cy - s * 1.1, cx + s * 1.6, cy, cx, cy + s);
     g.fill();
   }
   // polar caps hint
@@ -243,7 +261,7 @@ document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 3000);
-const HOME_POS = new THREE.Vector3(0, 48, 92);
+const HOME_POS = new THREE.Vector3(0, 56, 108);
 camera.position.copy(HOME_POS);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -323,9 +341,14 @@ PLANETS.forEach((p, i) => {
   else if (p.texture.type === "gas") map = gasTexture(p.texture, 10 + i);
   else map = earthTexture(10 + i);
 
+  // Bidang orbit (miring untuk Pluto)
+  const orbitPlane = new THREE.Object3D();
+  orbitPlane.rotation.x = THREE.MathUtils.degToRad(p.inclination || 0);
+  scene.add(orbitPlane);
+
   const pivot = new THREE.Object3D(); // berputar = revolusi
   pivot.rotation.y = i * 2.39996 + 0.7; // sudut emas → posisi awal planet menyebar
-  scene.add(pivot);
+  orbitPlane.add(pivot);
 
   const holder = new THREE.Object3D(); // posisi planet + kemiringan sumbu
   holder.position.x = p.distance;
@@ -395,9 +418,9 @@ PLANETS.forEach((p, i) => {
   }
   const orbit = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints(pts),
-    new THREE.LineBasicMaterial({ color: 0x6f7fbf, transparent: true, opacity: 0.28 })
+    new THREE.LineBasicMaterial({ color: p.inclination ? 0xb08fd8 : 0x6f7fbf, transparent: true, opacity: 0.28 })
   );
-  scene.add(orbit);
+  orbitPlane.add(orbit);
   orbitLines.push(orbit);
 
   // Label HTML

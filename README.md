@@ -7,6 +7,7 @@ Animasi tata surya 3D interaktif di browser, dibuat dengan [three.js](https://th
 ## Fitur
 - Matahari bercahaya, 8 planet dengan tekstur prosedural (digambar dengan kode, tanpa file gambar)
 - Revolusi & rotasi planet, kemiringan sumbu, Bulan mengelilingi Bumi
+- Planet kerdil Pluto dengan orbit miring 17° (garis ungu) dan bulannya, Charon
 - Cincin Saturnus & Uranus, sabuk asteroid, latar ribuan bintang
 - Klik planet / nama planet → kamera terbang mendekat dan menampilkan info (diameter, jarak, revolusi, satelit)
 - Kontrol: jeda, kecepatan 0–5×, tampil/sembunyi orbit & nama, reset kamera
